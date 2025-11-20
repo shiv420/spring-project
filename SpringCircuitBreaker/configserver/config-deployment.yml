@@ -1,0 +1,46 @@
+---
+#Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: configserver-deployment
+  labels:
+    app: configserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: configserver
+  template:
+    metadata:
+      labels:
+        app: configserver
+    spec:
+      containers:
+        - name: configserver-container
+          image: configserver:v1   # Replace with your image (e.g., myrepo/myapp:1.0)
+          ports:
+            - containerPort: 8087
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+#Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: configserver-service
+  labels:
+    app: configserver
+spec:
+  type: NodePort
+  selector:
+    app: configserver
+  ports:
+    - port: 8087           # Service port
+      targetPort: 8087
+      nodePort: 30088  # Container port    # Exposed port on each node (range: 30000–32767)

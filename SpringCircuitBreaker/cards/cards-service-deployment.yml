@@ -1,0 +1,45 @@
+---
+#Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cards-deployment
+  labels:
+    app: cards
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cards
+  template:
+    metadata:
+      labels:
+        app: cards
+    spec:
+      containers:
+        - name: cards-container
+          image: cards-service:v1   # Replace with your image (e.g., myrepo/myapp:1.0)
+          ports:
+            - containerPort: 9063
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "128Mi"
+            limits:
+              cpu: "600m"
+              memory: "256Mi"
+---
+#Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: cards-service
+  labels:
+    app: cards
+spec:
+  type: ClusterIP
+  selector:
+    app: cards
+  ports:
+    - port: 9063           # Service port
+      targetPort: 9063     # Container port    # Exposed port on each node (range: 30000–32767)

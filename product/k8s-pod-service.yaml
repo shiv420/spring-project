@@ -1,0 +1,37 @@
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: product-app
+  labels:
+    app: product
+spec:
+  selector:
+    matchLabels:
+      app: product
+  replicas: 4
+  template:
+    metadata:
+      name: product-app
+      labels:
+        app: product
+    spec:
+      containers:
+      - name: product
+        image: product-service:v2
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-service
+spec:
+  selector:
+    app: product
+  ports:
+   - port: 8080
+     nodePort: 30010
+     protocol: TCP
+  type: NodePort
+

@@ -1,0 +1,45 @@
+---
+#Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: accounts-deployment
+  labels:
+    app: accounts
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: accounts
+  template:
+    metadata:
+      labels:
+        app: accounts
+    spec:
+      containers:
+        - name: accounts-container
+          image: accounts-service:v1   # Replace with your image (e.g., myrepo/myapp:1.0)
+          ports:
+            - containerPort: 9062
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "128Mi"
+            limits:
+              cpu: "600m"
+              memory: "256Mi"
+---
+#Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: accounts-service
+  labels:
+    app: accounts
+spec:
+  type: ClusterIP
+  selector:
+    app: accounts
+  ports:
+    - port: 9062           # Service port
+      targetPort: 9062     # Container port    # Exposed port on each node (range: 30000–32767)

@@ -1,0 +1,34 @@
+# === Maven / Gradle build directories ===
+target/
+build/
+out/
+
+# === IDE files ===
+.idea/
+*.iml
+.classpath
+
+
+
+# === OS / editor junk ===
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# === Logs ===
+*.log
+logs/
+
+# === Git ===
+.git/
+.gitignore
+
+# === Docker ===
+Dockerfile*
+docker-compose.yml
+
+# === Temporary files ===
+*.tmp
+*.bak
+*.ol

@@ -1,0 +1,60 @@
+server:
+  port: 9062
+  tomcat:
+    max-connections: 50000
+spring:
+  application:
+    name: accounts
+  threads:
+    virtual:
+      enabled: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      cardService:
+        registerHealthIndicator: true
+        slidingWindowSize: 3
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        waitDurationInOpenState: 30s
+        failureRateThreshold: 50
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        slowCallDurationThreshold: 600
+        slowCallRateThreshold: 30
+
+  timelimiter:
+    instances:
+      cardService:
+        timeoutDuration: 2s
+
+  retry:
+    instances:
+      cardService:
+        maxAttempts: 3
+        waitDuration: 500ms
+
+logging:
+  level:
+    io.github.resilience4j: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36}.%M - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+
+service:
+  cards:
+    url: http://cards-service.default.svc.cluster.local:9063/api/v1/
+  loans:
+    url: http://loans-service.default.svc.cluster.local:9064/api/v1/
+

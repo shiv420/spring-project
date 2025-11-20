@@ -1,0 +1,32 @@
+server:
+  port: 9064
+
+spring:
+  application:
+    name: loans
+  threads:
+    virtual:
+      enabled: true
+  config:
+    import: "optional:configserver:http://localhost:30088/"
+  profiles:
+    active: default
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36}.%M - %msg%n"
+
+

@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: cards-service
+  config:
+    import: "optional:configserver:http://localhost:8087/"
+  profiles:
+    active: prod
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 9063
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled:  true
+    tags:
+      application:  ${spring.application.name}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36}.%M - %msg%n"

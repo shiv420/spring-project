@@ -1,0 +1,45 @@
+---
+#Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loans-deployment
+  labels:
+    app: loans
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loans
+  template:
+    metadata:
+      labels:
+        app: loans
+    spec:
+      containers:
+        - name: loans-container
+          image: loans-service:v1   # Replace with your image (e.g., myrepo/myapp:1.0)
+          ports:
+            - containerPort: 9064
+          resources:
+            requests:
+              cpu: "400m"
+              memory: "128Mi"
+            limits:
+              cpu: "600m"
+              memory: "256Mi"
+---
+#Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: loans-service
+  labels:
+    app: loans
+spec:
+  type: ClusterIP
+  selector:
+    app: loans
+  ports:
+    - port: 9064           # Service port
+      targetPort: 9064     # Container port    # Exposed port on each node (range: 30000–32767)

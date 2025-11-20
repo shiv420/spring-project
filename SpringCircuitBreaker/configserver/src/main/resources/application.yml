@@ -1,0 +1,36 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: "configserver"
+  threads:
+    virtual:
+      enable: true
+
+  profiles:
+    active: git
+      #cloud:
+      # config:
+    ##  server:
+    #  native:
+    #   search-locations: "classpath:/config"
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/shiv420/spring-config-service.git   # Git repo URL
+          clone-on-start: true
+          default-label: main
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+
+
+
+
+
